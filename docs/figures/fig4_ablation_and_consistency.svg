@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 640" width="1140" height="640">
+  <rect x="1" y="1" width="1138" height="638" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="24" y="31" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Module Ablation, Hysteresis Sweep &amp; Filter Consistency (NEES / NIS)</text>
+  <text x="24" y="50" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8">Left: Additive Ablation &amp; Debounce Sweep (Unbroken Linear Axes) · Right: χ² Filter Consistency Audit &amp; Blind IMU Sanity Check</text>
+
+  <!-- ==================== LEFT PANEL A ==================== -->
+  <rect x="24" y="70" width="542" height="548" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+
+  <text x="38" y="92" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">A1. Additive Module Ablation — Longitudinal Error (Linear 0–12.5 m)</text>
+  <rect x="38" y="103" width="10" height="7" rx="1.5" fill="#38bdf8"/>
+  <text x="52" y="110" fill="#c9d1d9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2">S1 P95 Along</text>
+  <rect x="146" y="103" width="10" height="7" rx="1.5" fill="#fbbf24"/>
+  <text x="160" y="110" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2">S2 Braking Lag</text>
+  <rect x="268" y="103" width="10" height="7" rx="1.5" fill="#c084fc"/>
+  <text x="282" y="110" fill="#d8b4fe" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2">Haramain FLP P95 (vs t_fix)</text>
+
+  <line x1="166.0" y1="128" x2="166.0" y2="308" stroke="#21262d" stroke-width="1"/>
+  <text x="166.0" y="322" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">0m</text>
+  <line x1="219.8" y1="128" x2="219.8" y2="308" stroke="#21262d" stroke-width="1"/>
+  <text x="219.8" y="322" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">2m</text>
+  <line x1="273.5" y1="128" x2="273.5" y2="308" stroke="#21262d" stroke-width="1"/>
+  <text x="273.5" y="322" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">4m</text>
+  <line x1="327.3" y1="128" x2="327.3" y2="308" stroke="#21262d" stroke-width="1"/>
+  <text x="327.3" y="322" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">6m</text>
+  <line x1="381.0" y1="128" x2="381.0" y2="308" stroke="#21262d" stroke-width="1"/>
+  <text x="381.0" y="322" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">8m</text>
+  <line x1="434.8" y1="128" x2="434.8" y2="308" stroke="#21262d" stroke-width="1"/>
+  <text x="434.8" y="322" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">10m</text>
+  <line x1="488.6" y1="128" x2="488.6" y2="308" stroke="#21262d" stroke-width="1"/>
+  <text x="488.6" y="322" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">12m</text>
+  <text x="158" y="152" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" text-anchor="end">1. AgeCompCV</text>
+  <rect x="166" y="136" width="66.6" height="8" rx="2" fill="#38bdf8" fill-opacity="0.88"/>
+  <text x="236.6" y="143.2" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">2.48m</text>
+  <rect x="166" y="146" width="63.5" height="8" rx="2" fill="#fbbf24" fill-opacity="0.88"/>
+  <text x="233.5" y="153.2" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">2.36m</text>
+  <rect x="166" y="156" width="39.2" height="8" rx="2" fill="#c084fc" fill-opacity="0.88"/>
+  <text x="209.2" y="163.2" fill="#c084fc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">1.46m</text>
+  <text x="158" y="195" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" text-anchor="end">2. +IMU (No Replay)</text>
+  <rect x="166" y="179" width="308.1" height="8" rx="2" fill="#38bdf8" fill-opacity="0.88"/>
+  <text x="478.1" y="186.2" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">11.46m</text>
+  <rect x="166" y="189" width="314.3" height="8" rx="2" fill="#fbbf24" fill-opacity="0.88"/>
+  <text x="484.3" y="196.2" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">11.69m</text>
+  <rect x="166" y="199" width="88.9" height="8" rx="2" fill="#c084fc" fill-opacity="0.88"/>
+  <text x="258.9" y="206.2" fill="#c084fc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">3.31m</text>
+  <text x="158" y="238" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" text-anchor="end">3. +Buffered Replay</text>
+  <rect x="166" y="222" width="34.1" height="8" rx="2" fill="#38bdf8" fill-opacity="0.88"/>
+  <text x="204.1" y="229.2" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">1.27m</text>
+  <rect x="166" y="232" width="30.5" height="8" rx="2" fill="#fbbf24" fill-opacity="0.88"/>
+  <text x="200.5" y="239.2" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">1.14m</text>
+  <rect x="166" y="242" width="62.4" height="8" rx="2" fill="#c084fc" fill-opacity="0.88"/>
+  <text x="232.4" y="249.2" fill="#c084fc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">2.32m</text>
+  <text x="158" y="281" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" text-anchor="end">4. +Curvature κ_s</text>
+  <rect x="166" y="265" width="34.1" height="8" rx="2" fill="#38bdf8" fill-opacity="0.88"/>
+  <text x="204.1" y="272.2" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">1.27m</text>
+  <rect x="166" y="275" width="30.5" height="8" rx="2" fill="#fbbf24" fill-opacity="0.88"/>
+  <text x="200.5" y="282.2" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">1.14m</text>
+  <rect x="166" y="285" width="62.4" height="8" rx="2" fill="#c084fc" fill-opacity="0.88"/>
+  <text x="232.4" y="292.2" fill="#c084fc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5">2.32m</text>
+
+  <line x1="38" y1="336" x2="552" y2="336" stroke="#30363d" stroke-width="1"/>
+
+  <text x="38" y="360" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">A2. S3 12° Ramp Commit vs. S4 Multipath Safety (Linear 0–8.5 s)</text>
+  <text x="38" y="376" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2">NaiveBaseline commit delay scales as d / (v·sin 12°); low thresholds fail S4 multipath</text>
+
+  <line x1="166.0" y1="390" x2="166.0" y2="574" stroke="#21262d" stroke-width="1"/>
+  <text x="166.0" y="588" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">0s</text>
+  <line x1="232.4" y1="390" x2="232.4" y2="574" stroke="#21262d" stroke-width="1"/>
+  <text x="232.4" y="588" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">2s</text>
+  <line x1="298.7" y1="390" x2="298.7" y2="574" stroke="#21262d" stroke-width="1"/>
+  <text x="298.7" y="588" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">4s</text>
+  <line x1="365.1" y1="390" x2="365.1" y2="574" stroke="#21262d" stroke-width="1"/>
+  <text x="365.1" y="588" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">6s</text>
+  <line x1="431.4" y1="390" x2="431.4" y2="574" stroke="#21262d" stroke-width="1"/>
+  <text x="431.4" y="588" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" text-anchor="middle">8s</text>
+  <text x="158" y="409.5" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">PoseZero (+κ_s)</text>
+  <rect x="166" y="400" width="3.3" height="12" rx="2.5" fill="#38bdf8" fill-opacity="0.82"/>
+  <text x="174.3" y="409.5" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8">0.10s (0 S4 snaps)</text>
+  <text x="158" y="434.5" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">PoseZero (No κ_s)</text>
+  <rect x="166" y="425" width="11.8" height="12" rx="2.5" fill="#34d399" fill-opacity="0.82"/>
+  <text x="182.8" y="434.5" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8">0.36s (0 S4 snaps)</text>
+  <text x="158" y="459.5" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">AgeCompCV (NK)</text>
+  <rect x="166" y="450" width="41.0" height="12" rx="2.5" fill="#c084fc" fill-opacity="0.82"/>
+  <text x="212.0" y="459.5" fill="#fca5a5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8">1.24s (4816 S4 snaps)</text>
+  <text x="158" y="484.5" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">Naive (5 m / 1 fix)</text>
+  <rect x="166" y="475" width="66.5" height="12" rx="2.5" fill="#f87171" fill-opacity="0.82"/>
+  <text x="237.5" y="484.5" fill="#fca5a5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8">2.00s (4860 S4 snaps)</text>
+  <text x="158" y="509.5" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">Naive (10 m / 2 fix)</text>
+  <rect x="166" y="500" width="119.2" height="12" rx="2.5" fill="#f87171" fill-opacity="0.82"/>
+  <text x="290.2" y="509.5" fill="#fca5a5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8">3.59s (4920 S4 snaps)</text>
+  <text x="158" y="534.5" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">Naive (15 m / 2 fix)</text>
+  <rect x="166" y="525" width="179.0" height="12" rx="2.5" fill="#f87171" fill-opacity="0.82"/>
+  <text x="350.0" y="534.5" fill="#fca5a5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8">5.39s (492 S4 snaps)</text>
+  <text x="158" y="559.5" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">Naive (25 m / 3 fix)</text>
+  <rect x="166" y="550" width="257.6" height="12" rx="2.5" fill="#f59e0b" fill-opacity="0.82"/>
+  <text x="428.6" y="559.5" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8">7.76s (0 S4 snaps)</text>
+
+  <!-- ==================== RIGHT PANEL B ==================== -->
+  <rect x="584" y="70" width="532" height="548" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+
+  <text x="598" y="92" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">B1. Filter Consistency — Mean NEES &amp; NIS / DOF (Log₁₀ Scale)</text>
+  <rect x="598" y="103" width="11" height="8" rx="1.5" fill="#34d399" fill-opacity="0.28" stroke="#34d399" stroke-width="0.9"/>
+  <text x="613" y="110" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">95% χ² Mean Band</text>
+  <circle cx="736" cy="107" r="4" fill="#f87171"/>
+  <text x="744" y="110" fill="#f87171" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">&gt;1× Overconfident (AR(1))</text>
+  <circle cx="908" cy="107" r="4" fill="#fbbf24"/>
+  <text x="916" y="110" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">&lt;1× Conservative R / Smoothed</text>
+
+  <line x1="742.3" y1="126" x2="742.3" y2="360" stroke="#21262d" stroke-width="1" />
+  <text x="742.3" y="374" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="middle">0.05×</text>
+  <line x1="774.4" y1="126" x2="774.4" y2="360" stroke="#21262d" stroke-width="1" />
+  <text x="774.4" y="374" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="middle">0.1×</text>
+  <line x1="816.8" y1="126" x2="816.8" y2="360" stroke="#21262d" stroke-width="1" />
+  <text x="816.8" y="374" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="middle">0.25×</text>
+  <line x1="848.9" y1="126" x2="848.9" y2="360" stroke="#21262d" stroke-width="1" />
+  <text x="848.9" y="374" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="middle">0.5×</text>
+  <line x1="881.0" y1="126" x2="881.0" y2="360" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="881.0" y="374" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="middle">1×</text>
+  <line x1="913.1" y1="126" x2="913.1" y2="360" stroke="#21262d" stroke-width="1" />
+  <text x="913.1" y="374" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="middle">2×</text>
+  <line x1="955.5" y1="126" x2="955.5" y2="360" stroke="#21262d" stroke-width="1" />
+  <text x="955.5" y="374" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="middle">5×</text>
+  <line x1="987.6" y1="126" x2="987.6" y2="360" stroke="#21262d" stroke-width="1" />
+  <text x="987.6" y="374" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="middle">10×</text>
+  <text x="724" y="146" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">S1 NEES (2-DOF pos)</text>
+  <rect x="873.8" y="136" width="13.9" height="12" rx="2" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="0.9"/>
+  <line x1="881.0" y1="142" x2="951.1" y2="142" stroke="#f87171" stroke-width="2.2"/>
+  <circle cx="951.1" cy="142" r="4.5" fill="#f87171" stroke="#0d1117" stroke-width="1.2"/>
+  <text x="1004" y="145.5" fill="#f87171" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">9.11/2 (48%)</text>
+  <text x="724" y="177" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">S1 NEES (4-DOF kin)</text>
+  <rect x="875.9" y="167" width="9.8" height="12" rx="2" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="0.9"/>
+  <line x1="881.0" y1="173" x2="935.6" y2="173" stroke="#f87171" stroke-width="2.2"/>
+  <circle cx="935.6" cy="173" r="4.5" fill="#f87171" stroke="#0d1117" stroke-width="1.2"/>
+  <text x="1004" y="176.5" fill="#f87171" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">13.00/4 (54%)</text>
+  <text x="724" y="208" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">S2 NEES (4-DOF kin)</text>
+  <rect x="874.7" y="198" width="12.2" height="12" rx="2" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="0.9"/>
+  <line x1="881.0" y1="204" x2="945.7" y2="204" stroke="#f87171" stroke-width="2.2"/>
+  <circle cx="945.7" cy="204" r="4.5" fill="#f87171" stroke="#0d1117" stroke-width="1.2"/>
+  <text x="1004" y="207.5" fill="#f87171" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">16.20/4 (36%)</text>
+  <text x="724" y="239" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">S1 NIS (Joint 4-ch)</text>
+  <rect x="878.7" y="229" width="4.6" height="12" rx="2" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="0.9"/>
+  <line x1="881.0" y1="235" x2="828.0" y2="235" stroke="#fbbf24" stroke-width="2.2"/>
+  <circle cx="828.0" cy="235" r="4.5" fill="#fbbf24" stroke="#0d1117" stroke-width="1.2"/>
+  <text x="1004" y="238.5" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">1.27/4 (100%)</text>
+  <text x="724" y="270" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">S2 NIS (Joint 4-ch)</text>
+  <rect x="878.0" y="260" width="5.8" height="12" rx="2" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="0.9"/>
+  <line x1="881.0" y1="266" x2="854.5" y2="266" stroke="#fbbf24" stroke-width="2.2"/>
+  <circle cx="854.5" cy="266" r="4.5" fill="#fbbf24" stroke="#0d1117" stroke-width="1.2"/>
+  <text x="1004" y="269.5" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">2.26/4 (100%)</text>
+  <text x="724" y="301" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">Haramain FLP NIS (4-ch)</text>
+  <rect x="873.3" y="291" width="14.8" height="12" rx="2" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="0.9"/>
+  <line x1="881.0" y1="297" x2="781.4" y2="297" stroke="#fbbf24" stroke-width="2.2"/>
+  <circle cx="781.4" cy="297" r="4.5" fill="#fbbf24" stroke="#0d1117" stroke-width="1.2"/>
+  <text x="1004" y="300.5" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">0.46/4 (100%)</text>
+  <text x="724" y="332" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" text-anchor="end">Haramain GPS NIS (4-ch)</text>
+  <rect x="873.2" y="322" width="14.9" height="12" rx="2" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="0.9"/>
+  <line x1="881.0" y1="328" x2="766.1" y2="328" stroke="#fbbf24" stroke-width="2.2"/>
+  <circle cx="766.1" cy="328" r="4.5" fill="#fbbf24" stroke="#0d1117" stroke-width="1.2"/>
+  <text x="1004" y="331.5" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">0.33/4 (100%)</text>
+
+  <text x="864" y="390" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" text-anchor="middle">Observed Mean / DOF (1.0× = Ideal; Right column = Mean/DOF &amp; ≤χ²₉₅% rate)</text>
+
+  <line x1="598" y1="402" x2="1102" y2="402" stroke="#30363d" stroke-width="1"/>
+
+  <text x="598" y="422" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">B2. Blind Self-Calibration Sanity Check (Haramain n = 1 Drive)</text>
+  <text x="598" y="438" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2">Caveat: Android UncalAccel/UncalGyro bias fields are OS estimates, NOT hardware truth</text>
+
+  <!-- Compact Structured Sanity Table -->
+  <rect x="598" y="450" width="504" height="150" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="610" y="470" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700">Parameter</text>
+  <text x="742" y="470" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700">PoseZero (FLP)</text>
+  <text x="852" y="470" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700">PoseZero (GPS)</text>
+  <text x="962" y="470" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700">OS / Static Est.</text>
+  <line x1="606" y1="478" x2="1094" y2="478" stroke="#21262d" stroke-width="1"/>
+
+  <text x="610" y="500" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">3D Cradle Tilt</text>
+  <text x="742" y="500" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">31.83°</text>
+  <text x="852" y="500" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">31.81°</text>
+  <text x="962" y="500" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">31.47° (Δ 0.36°)</text>
+
+  <text x="610" y="532" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">Lon Accel Bias b_a</text>
+  <text x="742" y="532" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">-0.086 m/s²</text>
+  <text x="852" y="532" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">-0.080 m/s²</text>
+  <text x="962" y="532" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">-0.112 (|Δ| 0.026)</text>
+
+  <text x="610" y="564" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">Vert Gyro Bias b_ω</text>
+  <text x="742" y="564" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">-0.0554°/s</text>
+  <text x="852" y="564" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">-0.0552°/s</text>
+  <text x="962" y="564" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">-0.0686 (|Δ| 0.0132)</text>
+
+  <text x="610" y="588" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6">Note: b_a absorbs constant grade g·sin(θ_grade); OS biases are withheld from PoseZeroEngine.</text>
+</svg>

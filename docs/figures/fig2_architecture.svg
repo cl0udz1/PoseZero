@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 440" width="1140" height="440">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1138" height="438" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="28" y="31" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">PoseZero Architecture — 6-State Planar EKF, Delayed-Measurement Buffered Replay &amp; Rate-Invariant HMM</text>
+  <text x="28" y="50" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">Single Global Config · Instance-Scoped EKF Workspace (Reentrant) · 206 OSM Edges: All P95=0.047ms, Replay P95=0.091ms, Align Reprop P95=0.96ms</text>
+
+  <!-- LEFT: EXTERNAL I/O -->
+  <rect x="24" y="72" width="196" height="338" rx="9" fill="#121720" stroke="#30363d" stroke-width="1.2"/>
+  <text x="122" y="93" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">EXTERNAL I/O (src/io/)</text>
+
+  <rect x="36" y="108" width="172" height="84" rx="7" fill="#161b22" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="48" y="128" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">3D Uncalibrated IMU</text>
+  <text x="48" y="146" fill="#e6edf3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">UncalAccel + UncalGyro</text>
+  <text x="48" y="162" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5">212.6 Hz → 106.3 Hz Boxcar</text>
+  <text x="48" y="178" fill="#6e7681" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5">Arbitrary rigid 3D mount</text>
+
+  <rect x="36" y="208" width="172" height="90" rx="7" fill="#161b22" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="48" y="228" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Delayed GNSS Fixes</text>
+  <text x="48" y="246" fill="#e6edf3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">1–5 Hz (FLP or GPS)</text>
+  <text x="48" y="262" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5">In-order with fix_age:</text>
+  <text x="48" y="278" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5">t_fix = t_arr − fixAgeMs</text>
+  <text x="48" y="292" fill="#6e7681" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8">elapsedRealtimeNanos domain</text>
+
+  <rect x="36" y="314" width="172" height="80" rx="7" fill="#161b22" stroke="#34d399" stroke-width="1.2"/>
+  <text x="48" y="334" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">OSM RoadGraph</text>
+  <text x="48" y="352" fill="#e6edf3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">Junction-Split Directed</text>
+  <text x="48" y="368" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5">206 edges (or Map-Free)</text>
+  <text x="48" y="384" fill="#6e7681" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">Pre-computed AABBs + κ_s</text>
+
+  <!-- CENTER: ISOLATED CORE -->
+  <rect x="246" y="72" width="702" height="338" rx="10" fill="#0f1724" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <rect x="262" y="62" width="448" height="20" rx="4" fill="#0d1117"/>
+  <text x="268" y="76" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700">ISOLATED CORE · src/engine/ (Zero Sim / DOM / Baseline Imports)</text>
+
+  <!-- Stage 1 -->
+  <rect x="266" y="102" width="204" height="126" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.3"/>
+  <text x="278" y="123" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">1. 3D FrameAligner</text>
+  <text x="278" y="142" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Rodrigues gravity leveling R_LS</text>
+  <text x="278" y="159" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Bounded-weight gravity EMA</text>
+  <text x="278" y="176" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Dual-scale 2D Procrustes yaw:</text>
+  <text x="286" y="191" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3">0.65–1.2s fast + 2.5–4.1s calm</text>
+  <text x="278" y="208" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• One-shot 3D gyro bias seed b_g0</text>
+  <text x="278" y="222" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">• Exp. forgetting for cradle shifts</text>
+
+  <!-- Stage 2 -->
+  <rect x="494" y="102" width="234" height="126" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.3"/>
+  <text x="506" y="123" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">2. Delayed-Measurement Replay</text>
+  <text x="506" y="142" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• 4.5 s rolling IMU + EKF buffer</text>
+  <text x="506" y="159" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Binary search t_k ≤ t_fix &lt; t_k+1</text>
+  <text x="506" y="176" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Fractional split propagation</text>
+  <text x="506" y="193" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Past EKF update @ t_fix &amp; full</text>
+  <text x="514" y="208" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3">IMU replay forward → t_lastImu</text>
+  <text x="506" y="222" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">• 75 ms filtered readout → t_now</text>
+
+  <!-- Stage 3 -->
+  <rect x="266" y="260" width="318" height="134" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.3"/>
+  <text x="278" y="281" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">3. 6-State Planar EKF (4 DOF + 2 Biases)</text>
+  <text x="278" y="300" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2">x = [p_x, p_y, v, ψ, b_a, b_ω]ᵀ  (P ∈ ℝ⁶ˣ⁶)</text>
+  <text x="278" y="318" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Midpoint RK2 + analytical F(g_A), Q_d(Δt)</text>
+  <text x="278" y="335" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Linear Huber R_∥ = R(|z|/γ) + P_∥ recovery</text>
+  <text x="278" y="352" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Cross-track Mahalanobis + Page CUSUM RAIM</text>
+  <text x="278" y="369" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Cold-start isotropic lock &amp; ZUPT / ZARU</text>
+  <text x="278" y="384" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9">• Instance-scoped Float64Array scratch buffers</text>
+
+  <!-- Stage 4 -->
+  <rect x="610" y="260" width="320" height="134" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.3"/>
+  <text x="622" y="281" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">4. AABB Rate-Invariant Curvature HMM</text>
+  <text x="622" y="300" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8">Row-normalized 1st-order hazards 1 − exp(−λΔt)</text>
+  <text x="622" y="318" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Emission scaled by Δt / τ_obs (τ_obs = 25 ms)</text>
+  <text x="622" y="335" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Curvature score: (ω_z − v · κ_s)² / σ_ω²</text>
+  <text x="622" y="352" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• Post-divider heading-alignment sibling rule</text>
+  <text x="622" y="369" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• 2D vector road aid (τ=180ms, ≤5.5 m/s)</text>
+  <text x="622" y="384" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">• C⁰ jump decay (τ=220ms, ≤4.0 m/s glide)</text>
+
+  <!-- RIGHT: OUTPUT POSE -->
+  <rect x="970" y="152" width="146" height="182" rx="9" fill="#132235" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="1043" y="177" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" text-anchor="middle">Delay-Compensated</text>
+  <text x="1043" y="194" fill="#e6edf3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">Pose @ t_now</text>
+  <line x1="984" y1="206" x2="1102" y2="206" stroke="#264060" stroke-width="1"/>
+  <text x="984" y="226" fill="#e6edf3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">• x, y (ENU m)</text>
+  <text x="984" y="244" fill="#e6edf3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">• ψ, v, ω_z, a_∥</text>
+  <text x="984" y="262" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">• matchedSegId</text>
+  <text x="984" y="280" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">• posterior p</text>
+  <text x="984" y="298" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5">• alignConf, g_A</text>
+  <text x="984" y="316" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5">• per-ch NIS</text>
+
+  <!-- ARROWS -->
+  <line x1="208" y1="150" x2="262" y2="150" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="470" y1="150" x2="490" y2="150" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="480" y="140" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.2" text-anchor="middle">u_a,ω</text>
+
+  <path d="M 208 242 L 234 242 L 234 202 L 262 202" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowGold)"/>
+  <path d="M 208 246 L 752 246 L 752 164 L 732 164" fill="none" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="485" y="241" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" text-anchor="middle">Delayed GNSS Fix (x, y, v_D, ψ_D, fixAgeMs) → Buffered Replay</text>
+
+  <line x1="540" y1="228" x2="540" y2="256" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="564" y1="260" x2="564" y2="232" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="468" y="255" fill="#8b949e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" text-anchor="end">Propagate &amp; Update</text>
+
+  <line x1="584" y1="326" x2="606" y2="326" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <path d="M 208 354 L 234 354 L 234 402 L 770 402 L 770 398" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+  <text x="502" y="420" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" text-anchor="middle">Directed OSM Segments + AABBs + Piecewise-Linear Curvature κ_s (d_⊥, ψ_s, κ_s)</text>
+
+  <path d="M 930 314 L 952 314 L 952 244 L 966 244" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+</svg>
